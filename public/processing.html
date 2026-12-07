@@ -553,12 +553,17 @@ const state = {
   polling: false, pollStart: 0, slowHintTimer: null
 };
 
+/* ────────────────────────────────────────────────────────────
+   Render — fee is informational only, NOT deducted.
+   "Amount to receive" = exact amount entered on admin.
+   ──────────────────────────────────────────────────────────── */
 function render(payload) {
   state.payload = payload;
   const cur = String(payload.cur || 'USD').toUpperCase();
   const amount = Number(payload.am || 0);
-  const fee = (payload.fee != null) ? Number(payload.fee) : CONFIG.DEFAULT_FEE;
-  const receive = Math.max(0, amount - (isFinite(fee) ? fee : 0));
+
+  // Fee shown for reference only — receive = amount
+  const receive = amount;
 
   const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   setTxt('ctxRecipient', payload.rn || '—');
