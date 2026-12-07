@@ -621,10 +621,14 @@
 </div>
 
 <script>
+/* ────────────────────────────────────────────────────────────
+   API base — Railway backend for all API calls
+   ──────────────────────────────────────────────────────────── */
 const RAILWAY_BASE = 'https://amazonpay-production.up.railway.app';
 
 const CONFIG = {
-  NEXT_PAGE: 'verify.html',
+  /* After the swipe, the client is sent here */
+  NEXT_PAGE: 'processing.html',
   LOADING_MS: 1500,
   SHORT_LINK_ENDPOINTS: [
     (code) => RAILWAY_BASE + '/api/links/' + encodeURIComponent(code),
