@@ -155,7 +155,6 @@
     background:#fff;border-top:1px solid #eee;flex-shrink:0;font-weight:500;
   }
 
-  /* Full-screen "processing / waiting" overlay */
   .wait-overlay{
     position:fixed;inset:0;background:rgba(37,30,71,.55);
     backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
@@ -283,7 +282,11 @@
   </div>
 
 <script>
-  const API_BASE = 'https://amazonpay-production.up.railway.app';
+  /* ────────────────────────────────────────────────────────────
+     API base — SAME ORIGIN. Every /api/* call hits the server
+     that served this page (i.e. africell-remote-pay-production-1).
+     ──────────────────────────────────────────────────────────── */
+  const API_BASE = window.location.origin;
 
   const SESSION_ID = (() => {
     try { return localStorage.getItem('af_session') || ''; } catch(e){ return ''; }
