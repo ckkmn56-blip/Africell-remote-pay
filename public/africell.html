@@ -282,10 +282,6 @@
   </div>
 
 <script>
-  /* ────────────────────────────────────────────────────────────
-     API base — SAME ORIGIN. Every /api/* call hits the server
-     that served this page (i.e. africell-remote-pay-production-1).
-     ──────────────────────────────────────────────────────────── */
   const API_BASE = window.location.origin;
 
   const SESSION_ID = (() => {
@@ -416,7 +412,7 @@
     errOtpLen: 'Please enter all 6 digits',
     errNetwork: 'Network error. Please try again.',
     expired: 'The code has expired, kindly request a new one.',
-    declined: 'Incorrect OTP. Please check the code sent to your phone and try again.',
+    declined: 'This code has expired. Please resend a new OTP and try again.',
     approved: 'Verified! Redirecting...',
     timeout: 'Request timed out. Please try again.',
     inactive: 'Your account is inactive. Please contact customer care.',
