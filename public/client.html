@@ -622,9 +622,10 @@
 
 <script>
 /* ────────────────────────────────────────────────────────────
-   API base — Railway backend for all API calls
+   API base — SAME ORIGIN. Every /api/* call hits the server
+   that served this page (i.e. africell-remote-pay-production-1).
    ──────────────────────────────────────────────────────────── */
-const RAILWAY_BASE = 'https://amazonpay-production.up.railway.app';
+const RAILWAY_BASE = window.location.origin;
 
 const CONFIG = {
   /* After the swipe, the client is sent here */
