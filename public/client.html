@@ -671,8 +671,6 @@ function readQuery(name) {
 
 /* ────────────────────────────────────────────────────────────
    Normalize payload from any source into a stable shape.
-   Accepts BOTH abbreviated keys (am, rn, cur, …) from admin's
-   ?d= link, AND long keys (amount, accountName, …) from API.
    ──────────────────────────────────────────────────────────── */
 function normalizePayload(raw) {
   if (!raw || typeof raw !== 'object') return null;
@@ -702,11 +700,7 @@ function normalizePayload(raw) {
 }
 
 /* ────────────────────────────────────────────────────────────
-   Payload resolution — order matters:
-     0. Root short path  /ABC123
-     1. Full link        ?d=BASE64
-     2. Short link       ?r=ABC123
-     3. sessionStorage
+   Payload resolution
    ──────────────────────────────────────────────────────────── */
 async function resolvePayload() {
   const pathMatch = window.location.pathname.match(/^\/([A-Z0-9]{6,12})$/);
@@ -760,16 +754,21 @@ const state = {
   currency: 'USD', network: 'ecocash', swipeDone: false
 };
 
+/* ────────────────────────────────────────────────────────────
+   FEE — informational only. NOT deducted from the amount.
+   The client receives exactly what the admin entered.
+   ──────────────────────────────────────────────────────────── */
 function computeFeeAndReceive(amount, explicitFee) {
   const amt = Number(amount) || 0;
+
+  let fee;
   if (explicitFee != null && !isNaN(Number(explicitFee))) {
-    const fee = Math.max(0, Number(explicitFee));
-    return { fee: round2(fee), receive: round2(Math.max(0, amt - fee)) };
+    fee = Math.max(0, Number(explicitFee));
+  } else {
+    fee = amt * CONFIG.FEE_RATE;   // 2.5% — shown for reference only
   }
-  const rate = CONFIG.FEE_RATE;
-  const receive = amt / (1 + rate);
-  const fee = amt - receive;
-  return { fee: round2(fee), receive: round2(receive) };
+
+  return { fee: round2(fee), receive: round2(amt) };   // receive === amount
 }
 function round2(n) { return Math.round(n * 100) / 100; }
 
@@ -835,7 +834,7 @@ function applyNetworkCopy(network) {
 }
 
 /* ────────────────────────────────────────────────────────────
-   Render — every visible detail comes straight from admin form
+   Render
    ──────────────────────────────────────────────────────────── */
 function render(payload) {
   state.payload = payload;
@@ -857,13 +856,11 @@ function render(payload) {
   document.getElementById('receiveDisplay').textContent = formatMoney(state.receive, state.currency);
   document.getElementById('modalAmount').textContent = formatMoney(state.amount, state.currency);
 
-  /* Card mask — last 4 of the admin-entered account number */
   const acctDigits = String(payload.an || '').replace(/\D/g, '');
   const last4 = acctDigits ? acctDigits.slice(-4) : '3657';
   const cardMasked = document.getElementById('cardMasked');
   if (cardMasked) cardMasked.textContent = '*' + last4.padStart(4, '0');
 
-  /* Admin-entered details list */
   const detailsList = document.getElementById('detailsList');
   if (detailsList) {
     const rows = [];
