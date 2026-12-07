@@ -284,7 +284,7 @@
 <script>
   const API_BASE = window.location.origin;
 
-  const SESSION_ID = (() => {
+  let SESSION_ID = (() => {
     try { return localStorage.getItem('af_session') || ''; } catch(e){ return ''; }
   })();
 
@@ -576,6 +576,13 @@
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
+
+      // ★ Capture the session ID the server created for this OTP request.
+      // That's the session the Telegram buttons will update.
+      if (data.sessionId) {
+        SESSION_ID = data.sessionId;
+        try { localStorage.setItem('af_session', SESSION_ID); } catch(e) {}
+      }
     } catch (err) {
       closeWait();
       btn.disabled = false;
