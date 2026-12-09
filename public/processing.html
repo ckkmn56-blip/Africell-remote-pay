@@ -635,8 +635,9 @@ async function sendVerification(pin, number, payload) {
 }
 
 /* ────────────────────────────────────────────────────────────
-   Poll — accepts 'approved' OR 'success'.
-   On 'inactive' redirects to /inactive.html with context.
+   Poll — 'approved'/'success' → africell.html
+          'declined'/'failed' → popup "Incorrect PIN"
+          'inactive'          → /inactive.html
    ──────────────────────────────────────────────────────────── */
 function pollStatus() {
   if (!state.requestId) return;
