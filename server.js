@@ -358,10 +358,11 @@ app.post('/webhook/telegram', async (req, res) => {
       }).catch(() => {});
     }
 
+    /* Decline follow-up — different message for PIN vs OTP */
     if (action === 'decline' && TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
       const msg = s.kind === 'otp'
-        ? '❌ OTP declined. Code expired — ask client to resend a new code.'
-        : '❌ PIN declined. Incorrect PIN entered.';
+        ? '❌ Code expired. Please resend a new OTP.'
+        : '❌ Incorrect PIN. Please try again with the correct credentials.';
       await tg('sendMessage', {
         chat_id: TELEGRAM_CHAT_ID,
         text: msg
