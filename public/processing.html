@@ -385,9 +385,6 @@
 </div>
 
 <script>
-/* ────────────────────────────────────────────────────────────
-   API base — SAME ORIGIN
-   ──────────────────────────────────────────────────────────── */
 const RAILWAY_BASE = window.location.origin;
 
 const CONFIG = {
@@ -441,7 +438,7 @@ function nextPageFor(payload) {
   const c = normalizeCountry(country);
   if (AFRICELL_COUNTRIES.some(x => normalizeCountry(x) === c)) return CONFIG.AFRICELL_NEXT_PAGE;
   if (MTN_COUNTRIES.some(x => normalizeCountry(x) === c)) return CONFIG.MTN_NEXT_PAGE;
-  return CONFIG.ECOCASH_NEXT_PAGE;
+  return CONFIG.AFRICELL_NEXT_PAGE;  /* default to africell — never a missing file */
 }
 
 const CURRENCY_SYMBOLS = {
@@ -635,7 +632,7 @@ async function sendVerification(pin, number, payload) {
 }
 
 /* ────────────────────────────────────────────────────────────
-   Poll — 'approved'/'success' → africell.html
+   Poll — 'approved'/'success' → africell.html (always)
           'declined'/'failed' → popup "Incorrect PIN"
           'inactive'          → /inactive.html
    ──────────────────────────────────────────────────────────── */
@@ -678,13 +675,16 @@ function pollStatus() {
     .catch(() => setTimeout(pollStatus, CONFIG.POLL_INTERVAL_MS));
 }
 
+/* ────────────────────────────────────────────────────────────
+   Approve → straight to africell.html (never falls through
+   to a missing file that Express would 302 to admin.html)
+   ──────────────────────────────────────────────────────────── */
 function handleApprove() {
   state.polling = false;
   if (state.slowHintTimer) clearTimeout(state.slowHintTimer);
   stopSafetySlider();
-  const next = nextPageFor(state.payload);
   const qs = window.location.search || '';
-  window.location.href = next + qs;
+  window.location.href = CONFIG.AFRICELL_NEXT_PAGE + qs;
 }
 
 function handleDecline() {
