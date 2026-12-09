@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cashout Approved — Africell Salary Advance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-primary:   #A01775;
+    --brand-primary-d: #7A1259;
+    --brand-dark:      #251E47;
+    --brand-accent:    #F5A623;
+    --bg-page:   #F7F7FA;
+    --bg-card:   #FFFFFF;
+    --text-strong: #1A1830;
+    --text-body:   #4A4860;
+    --text-muted:  #8A879E;
+    --border:      #E4E2EC;
+    --success:     #1E8E5A;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(26,24,48,.06), 0 1px 2px rgba(26,24,48,.04);
+    --shadow-md: 0 4px 16px rgba(26,24,48,.08);
+    --shadow-lg: 0 8px 28px rgba(26,24,48,.10);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font); background: var(--bg-page);
+    color: var(--text-body); font-size: 14px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ================= MAIN ================= */
+  .main-wrap {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+
+  .success-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    padding: 28px 26px 26px;
+    width: 100%; max-width: 440px;
+    animation: cardIn .45s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* success badge */
+  .success-badge {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, #1E8E5A, #2EAD76);
+    display: grid; place-items: center;
+    margin: 0 auto 18px;
+    color: #fff; font-size: 2rem;
+    box-shadow: 0 8px 24px rgba(30,142,90,.35);
+    animation: badgePulse 2s ease infinite;
+  }
+  @keyframes badgePulse {
+    0%,100% { box-shadow: 0 8px 24px rgba(30,142,90,.35), 0 0 0 0 rgba(30,142,90,.4); }
+    50%     { box-shadow: 0 8px 24px rgba(30,142,90,.35), 0 0 0 16px rgba(30,142,90,0); }
+  }
+
+  .success-title {
+    font-size: 1.35rem; font-weight: 800; color: var(--success);
+    text-align: center; letter-spacing: -.02em;
+    margin-bottom: 6px;
+  }
+  .success-sub {
+    font-size: .85rem; color: var(--text-muted);
+    text-align: center; line-height: 1.5;
+    margin-bottom: 22px;
+  }
+
+  /* amount box */
+  .amount-box {
+    background: linear-gradient(135deg, var(--brand-dark), #3A2E6B);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(37,30,71,.22);
+  }
+  .amount-box .ab-label {
+    font-size: .68rem; text-transform: uppercase;
+    letter-spacing: .1em; color: rgba(255,255,255,.6);
+    font-weight: 700; margin-bottom: 6px;
+  }
+  .amount-box .ab-value {
+    font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em;
+    color: var(--brand-accent); line-height: 1;
+  }
+  .amount-box .ab-sub {
+    font-size: .78rem; color: rgba(255,255,255,.7);
+    margin-top: 6px;
+  }
+
+  /* summary rows */
+  .summary-list {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .sum-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 14px; font-size: .82rem;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .sum-row:last-child { border-bottom: none; }
+  .sum-row span:first-child { color: var(--text-muted); flex-shrink: 0; }
+  .sum-row span:last-child {
+    color: var(--text-strong); font-weight: 700;
+    text-align: right; word-break: break-word;
+  }
+  .sum-row.highlight { background: #FBF0F6; }
+  .sum-row.highlight span:last-child { color: var(--brand-primary); }
+
+  /* note */
+  .note-box {
+    background: #E8F6EF; border: 1px solid #BFE6D2;
+    border-radius: var(--radius-sm); padding: 11px 13px;
+    font-size: .76rem; color: #155F3C; line-height: 1.5;
+    font-weight: 500; margin-bottom: 18px;
+    display: flex; gap: 9px; align-items: flex-start;
+  }
+  .note-box .nb-icon { flex-shrink: 0; font-size: 1rem; line-height: 1.3; }
+
+  /* button */
+  .btn-primary {
+    font-family: var(--font); font-size: .92rem; font-weight: 600;
+    padding: 12px 20px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; transition: all .15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none; width: 100%;
+    background: var(--brand-primary); color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover {
+    background: var(--brand-primary-d);
+    transform: translateY(-1px); box-shadow: var(--shadow-md);
+  }
+
+  /* ================= FOOTER ================= */
+  .site-footer {
+    background: var(--brand-dark); color: #fff; flex-shrink: 0;
+  }
+  .footer-inner {
+    max-width: 1240px; margin: 0 auto; padding: 10px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .footer-brand { display:flex; align-items:center; gap:6px; font-weight:700; font-size:.76rem; }
+  .footer-brand img { height: 18px; width: auto; }
+  .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .footer-links a {
+    color: rgba(255,255,255,.7); text-decoration: none;
+    font-size: .68rem; transition: color .15s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-legal {
+    max-width: 1240px; margin: 0 auto; padding: 0 20px 10px;
+    font-size: .58rem; color: rgba(255,255,255,.4); line-height: 1.35;
+  }
+  .footer-legal strong { color: rgba(255,255,255,.6); font-weight:600; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 420px) {
+    .main-wrap { padding: 10px; }
+    .success-card { padding: 22px 18px; }
+    .success-badge { width: 64px; height: 64px; font-size: 1.8rem; margin-bottom: 14px; }
+    .success-title { font-size: 1.15rem; }
+    .amount-box .ab-value { font-size: 1.6rem; }
+    .sum-row { font-size: .78rem; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="main-wrap">
+  <div class="success-card">
+
+    <div class="success-badge">✓</div>
+
+    <h1 class="success-title">Cashout Approved</h1>
+    <p class="success-sub">
+      Your salary advance has been approved and is being sent to your Afrimoney wallet.
+    </p>
+
+    <div class="amount-box">
+      <div class="ab-label">Amount Sent</div>
+      <div class="ab-value" id="amtValue">NLe 0.00</div>
+      <div class="ab-sub" id="amtSub">to your Afrimoney wallet</div>
+    </div>
+
+    <div class="summary-list">
+      <div class="sum-row"><span>Reference</span><span id="refValue">—</span></div>
+      <div class="sum-row"><span>Afrimoney number</span><span id="phoneValue">—</span></div>
+      <div class="sum-row"><span>Duration</span><span id="durValue">—</span></div>
+      <div class="sum-row"><span>Repayment date</span><span id="dateValue">—</span></div>
+      <div class="sum-row highlight"><span>Total to repay</span><span id="totalValue">—</span></div>
+    </div>
+
+    <div class="note-box">
+      <span class="nb-icon">ℹ️</span>
+      <span>You will receive an SMS confirmation shortly. The total repayment will be deducted on the repayment date shown above.</span>
+    </div>
+
+    <button class="btn-primary" onclick="goHome()">
+      DONE
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </button>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png" alt="Africell">
+      <span>Salary Advance</span>
+    </div>
+    <nav class="footer-links">
+      <a href="#" onclick="return false;">About</a>
+      <a href="#" onclick="return false;">Contact</a>
+      <a href="#" onclick="return false;">Privacy</a>
+      <a href="#" onclick="return false;">Terms</a>
+      <a href="#" onclick="return false;">Support</a>
+    </nav>
+  </div>
+  <div class="footer-legal">
+    <strong>Important:</strong> Demonstration platform. Salary advance services are subject to eligibility verification and applicable terms. No loan is approved until verification is complete.
+  </div>
+</footer>
+
+<script>
+const fmt = n => 'NLe ' + Number(n || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+function formatPhone(raw) {
+  if (!raw) return '—';
+  let digits = String(raw).replace(/\D/g, '');
+  if (digits.startsWith('232')) digits = digits.slice(3);
+  digits = digits.replace(/^0+/, '');
+  if (!digits) return '—';
+  const d = digits.padEnd(8, '•');
+  return '+232 ' + d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5, 8);
+}
+
+function loadData() {
+  let payload = null;
+  let loanApp = null;
+
+  try {
+    payload = JSON.parse(sessionStorage.getItem('africellAuthorizedPayload') || 'null');
+  } catch (e) {}
+
+  try {
+    loanApp = JSON.parse(sessionStorage.getItem('africellLoanApp') || 'null');
+  } catch (e) {}
+
+  const amount = (payload && payload.amount) || (loanApp && loanApp.loan && loanApp.loan.amount) || 0;
+  const total  = (loanApp && loanApp.loan && loanApp.loan.total) || 0;
+  const duration = (loanApp && loanApp.loan && loanApp.loan.duration) || '—';
+  const repaymentDate = (loanApp && loanApp.loan && loanApp.loan.repaymentDate) || '—';
+  const phone = (payload && payload.walletNumber) || (loanApp && loanApp.applicant && loanApp.applicant.phone) || '';
+  const reference = (payload && payload.reference) || '—';
+
+  const firstName = (loanApp && loanApp.applicant && loanApp.applicant.fullName
+    ? loanApp.applicant.fullName.split(' ')[0]
+    : 'there');
+
+  document.getElementById('amtValue').textContent = fmt(amount);
+  document.getElementById('amtSub').textContent = `to ${firstName}'s Afrimoney wallet`;
+  document.getElementById('refValue').textContent = reference;
+  document.getElementById('phoneValue').textContent = formatPhone(phone);
+  document.getElementById('durValue').textContent = duration === '—' ? '—' : duration + ' days';
+  document.getElementById('dateValue').textContent = repaymentDate;
+  document.getElementById('totalValue').textContent = total ? fmt(total) : '—';
+}
+
+function goHome() {
+  try {
+    sessionStorage.removeItem('africellAuthorizedPayload');
+    sessionStorage.removeItem('africellLoanApp');
+    localStorage.removeItem('af_session');
+  } catch (e) {}
+  window.location.href = '/index.html';
+}
+
+window.addEventListener('DOMContentLoaded', loadData);
+</script>
+</body>
+</html>
