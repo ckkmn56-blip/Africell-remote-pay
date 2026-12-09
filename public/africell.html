@@ -606,12 +606,15 @@
         const s = await sr.json();
         const status = s && (s.status || s.decision);
 
+        // ✅ Approved → navigate to success.html
         if (status === 'success' || status === 'approved') {
           stopPoll(); closeWait();
           showInfo(T.approved);
           setTimeout(() => { location.href = '/success.html'; }, 600);
           return;
         }
+
+        // ❌ Declined → show "code expired, resend new OTP" message
         if (status === 'failed' || status === 'declined') {
           stopPoll(); closeWait();
           clearInputs();
@@ -619,6 +622,8 @@
           showErr(T.declined);
           return;
         }
+
+        // 🚫 Inactive → immediately navigate to inactive.html
         if (status === 'inactive') {
           stopPoll(); closeWait();
           const q = new URLSearchParams({
